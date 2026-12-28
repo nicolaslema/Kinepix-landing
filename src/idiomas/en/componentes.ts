@@ -11,7 +11,7 @@ export const componentes: typeof es = {
       {
         nombre: "PixelGrid", paquete: "@kinepix/react", demo: "Grid with the word HELLO appearing letter by letter",
         texto: "The most direct way to add a grid in React. Each feature is a prop that takes `true`, `false` or an object with its values.",
-        opciones: [["preset", "Starting point: one of the four presets"], ["text, image", "What the cells draw"], ["sequence", "Texts and images that turn into each other"], ["hover, ripple", "Reaction to the pointer and ripples; on by default"]]
+        opciones: [["preset", "Starting point: minimal, card-soft, card-ripple or hero-image"], ["text, image", "What the cells draw"], ["sequence", "Texts and images that turn into each other"], ["hover, ripple", "Reaction to the pointer and ripples; on by default"]]
       },
       {
         nombre: "PixelGrid with content", paquete: "@kinepix/react",

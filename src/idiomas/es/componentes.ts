@@ -11,7 +11,7 @@ export const componentes = {
       {
         nombre: "PixelGrid", paquete: "@kinepix/react", demo: "Grilla con la palabra HOLA que aparece letra por letra",
         texto: "La forma más directa de poner una grilla en React. Cada función es una prop que acepta `true`, `false` o un objeto con sus valores.",
-        opciones: [["preset", "Punto de partida: uno de los cuatro presets"], ["text, image", "Lo que dibujan las celdas"], ["sequence", "Textos e imágenes que se convierten uno en otro"], ["hover, ripple", "Reacción al puntero y ondas; vienen activadas"]]
+        opciones: [["preset", "Punto de partida: minimal, card-soft, card-ripple o hero-image"], ["text, image", "Lo que dibujan las celdas"], ["sequence", "Textos e imágenes que se convierten uno en otro"], ["hover, ripple", "Reacción al puntero y ondas; vienen activadas"]]
       },
       {
         nombre: "PixelGrid con contenido", paquete: "@kinepix/react",
