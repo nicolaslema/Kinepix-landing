@@ -1,8 +1,5 @@
-export const EFECTOS = [
-  "dissolve", "scanLineReveal", "shockwaveBurst", "paletteCycle", "waveWobble", "magneticTrail",
-  "chromaticBreathing", "glitchRgbSplit", "gravityFallApart", "constellationConnect", "cursorSpotlight"
-] as const;
-export type Efecto = (typeof EFECTOS)[number];
+import type { Efecto } from "../../kinepix/efectos";
+
 export type Calidad = "low" | "medium" | "high";
 export const MODOS = ["morph", "fade", "dissolve", "travel"] as const;
 export const INFLUENCIAS = ["hover", "ripple", "organic", "iman"] as const;

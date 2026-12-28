@@ -7,6 +7,7 @@ import {
 import { createPixelGrid, type PixelGridOptions } from "kinepix";
 import { sortedIndices } from "./copiado/sortedIndices";
 import { QualityController } from "./copiado/quality";
+import { fxDemos, plain, type Auto, type Efecto } from "./efectos";
 import type { TextosDibujo } from "./textos";
 import { Engine, Entity, type IRenderer } from "@kinepix/core";
 import { PixelGridEffect, type PixelGridConfig, type PixelGridInfluenceOptions } from "@kinepix/effects";
@@ -149,7 +150,6 @@ export function mountField(canvas: HTMLCanvasElement, options: {
 }
 
 /* ------------------------------------------------------------ montaje de la grilla 2D */
-type Auto = "none" | "orbit" | "tap" | "sweep";
 /** Las celdas por dentro. No es API pública: lo usa la demo de la wiki que las muestra. */
 interface Celdas {
   count: number; gap: number; x: Float32Array; y: Float32Array; size: Float32Array; targetSize: Float32Array;
@@ -507,16 +507,21 @@ function surface(canvas: HTMLCanvasElement, get: () => { all: boolean }) {
 }
 
 export const sketches = { fixedStep, flock, stagger, forces, pingpong, surface };
-export { QualityController, reduced };
+export { fxDemos, QualityController, reduced };
 
-/** Formas a partir de un archivo del usuario. */
-export const fileShape = (file: File): Promise<Shape> =>
-  new Promise((ok, no) => {
+/** Una forma a partir de un archivo de la persona. Falla si no es una imagen. No sale del navegador. */
+export async function fileShape(file: File): Promise<Shape> {
+  const src = await new Promise<string>((ok, no) => {
     const r = new FileReader();
-    r.onload = () => ok(imageShape({ src: String(r.result), scale: 0.8, rest: (b) => b.fillWithStars(P.STARS) }));
-    r.onerror = no;
+    r.onload = () => ok(String(r.result));
+    r.onerror = () => no(r.error);
     r.readAsDataURL(file);
   });
+  const prueba = new Image();
+  prueba.src = src;
+  await prueba.decode();
+  return imageShape({ src, scale: 0.8, rest: (b) => b.fillWithStars(P.STARS) });
+}
 
 /** Motor pelado con una entidad propia: lo que muestra la ficha de Engine. */
 export function mountEntity(canvas: HTMLCanvasElement, background = "#1b1e52") {
@@ -545,25 +550,7 @@ export function mountEntity(canvas: HTMLCanvasElement, background = "#1b1e52") {
   return { destroy() { ro.disconnect(); io.disconnect(); engine.destroy(); } };
 }
 
-/** Ajustes de demo de cada efecto, en el orden en que los aplica la librería. */
-const COLORS = ["#5fe0e0", "#2f97b5", "#ff9452", "#ffe0a3"];
-const tex = (strength = 0.75): PixelGridConfig["organicNoise"] => ({ enabled: true, falloff: "none", pattern: "perlin", strength });
-const plain = { colors: COLORS, gap: 10, expandEase: 0.12, breathSpeed: 1 };
-const off = { hover: false, ripple: false };
-export const fxDemos: Record<string, { config: Partial<PixelGridConfig>; influences: PixelGridInfluenceOptions; auto: Auto; fx: Record<string, unknown> & { enabled: boolean } }> = {
-  dissolve: { fx: { enabled: true, amount: 0.5 }, auto: "none", influences: off, config: { organicNoise: tex() } },
-  scanLineReveal: { fx: { enabled: true, speed: 110 }, auto: "none", influences: off, config: { organicNoise: tex(0.3) } },
-  shockwaveBurst: { fx: { enabled: true, strength: 1.4, thickness: 46, scope: "all" }, auto: "tap", influences: off, config: { organicNoise: tex(0.45) } },
-  paletteCycle: { fx: { enabled: true, speed: 0.9 }, auto: "none", influences: off, config: { organicNoise: tex() } },
-  waveWobble: { fx: { enabled: true, amplitude: 11, frequency: 0.035, speed: 1.6 }, auto: "none", influences: off, config: { organicNoise: tex() } },
-  magneticTrail: { fx: { enabled: true, radius: 80, strength: 2.2 }, auto: "orbit", influences: off, config: { organicNoise: tex(0.6) } },
-  chromaticBreathing: { fx: { enabled: true, speed: 2.2 }, auto: "none", influences: off, config: { organicNoise: tex() } },
-  glitchRgbSplit: { fx: { enabled: true, radius: 95, jitterAmount: 13, durationMs: 700 }, auto: "tap", influences: off, config: { organicNoise: tex() } },
-  gravityFallApart: { fx: { enabled: true, fallDurationMs: 900 }, auto: "orbit", influences: { hover: true, ripple: false }, config: { hoverEffects: { radius: 90 } } },
-  constellationConnect: { fx: { enabled: true, radius: 120, strength: 2 }, auto: "orbit", influences: off, config: { organicNoise: tex(0.45) } },
-  cursorSpotlight: { fx: { enabled: true, radius: 60, falloff: 90 }, auto: "orbit", influences: off, config: { organicNoise: tex() } }
-};
-export const mountFx = (canvas: HTMLCanvasElement, name: string, background = "#1b1e52") => {
+export const mountFx = (canvas: HTMLCanvasElement, name: Efecto, background = "#1b1e52") => {
   const d = fxDemos[name];
   return mountGrid(canvas, { background, auto: d.auto, influences: d.influences, config: { ...plain, ...d.config, effects: { [name]: d.fx } } });
 };
@@ -571,7 +558,7 @@ export const mountFx = (canvas: HTMLCanvasElement, name: string, background = "#
 /** Una grilla con la API pública. Se mueve sola hasta que llega el puntero de verdad. */
 export function mountPublic(canvas: HTMLCanvasElement, opciones: PixelGridOptions, auto: "none" | "orbit" | "tap" = "orbit") {
   const grid = createPixelGrid(canvas, opciones);
-  let real = false, t = 0, lastReal = -1e9, tapAt = 600, modo = auto;
+  let real = false, t = 0, lastReal = -1e9, tapAt = 600, modo = auto, actuales = opciones;
   const mover = (e: PointerEvent) => {
     const r = canvas.getBoundingClientRect();
     real = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
@@ -583,12 +570,15 @@ export function mountPublic(canvas: HTMLCanvasElement, opciones: PixelGridOption
     if (modo === "none" || reduced() || t - lastReal < 900) return;
     const s = t * 0.001;
     const punto = { x: canvas.clientWidth * (0.5 + 0.34 * Math.sin(s * 1.1)), y: canvas.clientHeight * (0.5 + 0.26 * Math.sin(s * 1.7 + 0.6)) };
-    if (modo === "tap" && t > tapAt + 140) { tapAt = t + 1500; grid.ripple([punto.x, punto.y]); }
+    if (modo === "tap" && t > tapAt + 140) {
+      tapAt = t + 1500;
+      if (actuales.ripple !== false) grid.ripple([punto.x, punto.y]);
+    }
     grid.engine.getInput().setPointer({ ...punto, isDown: modo === "tap" && t >= tapAt });
   }, { phase: "preUpdate" });
   return {
     grid,
-    set(next: PixelGridOptions, nextAuto = modo) { modo = nextAuto; grid.setOptions(next); },
+    set(next: PixelGridOptions, nextAuto = modo) { modo = nextAuto; actuales = next; grid.setOptions(next); },
     ripple: () => grid.ripple(),
     stats: () => grid.getStats(),
     destroy() { removeEventListener("pointermove", mover); grid.destroy(); }

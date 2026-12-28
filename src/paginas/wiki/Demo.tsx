@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Capitulo } from "../../idiomas/rutas";
 import { useIdioma } from "../../idiomas/useIdioma";
 import { wiki } from "../../idiomas/wiki";
+import { EFECTOS } from "../../kinepix/efectos";
 import { pideQuietud } from "../../kinepix/movimiento";
 import { useDemo, useMotor, type KX } from "../../kinepix/useDemo";
 import { Boton, Deslizador, Lienzo, Pildora, unir, useActual, useRetraso } from "../../piezas";
-import { EFECTOS, INFLUENCIAS, MODOS, type Estado } from "./estado";
+import { INFLUENCIAS, MODOS, type Estado } from "./estado";
 import s from "./wiki.module.css";
 
 interface Props { capitulo: Capitulo; estado: Estado; cambiar(parte: Partial<Estado>): void }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { equivalente, IDIOMAS, lugarDe, PAGINAS, ruta, type NombrePagina } from "../idiomas/rutas";
 import { useIdioma } from "../idiomas/useIdioma";
@@ -22,9 +22,13 @@ export function Isotipo({ colores = ["#5fe0e0", "#2f97b5", "#ffe0a3", "#ff9452"]
   );
 }
 
+/** Falso mientras la página es igual al HTML generado, que no conoce los parámetros ni el ancla de la dirección. */
+export const useHidratado = (): boolean => useSyncExternalStore(() => () => {}, () => true, () => false);
+
 function Cabecera({ activa }: { activa?: NombrePagina }) {
   const { idioma, t } = useIdioma();
   const { pathname, search, hash } = useLocation();
+  const resto = useHidratado() ? search + hash : "";
   return (
     <header className={s.cabecera}>
       <Link to={ruta(idioma, "inicio")} aria-label={t.marca} className={s.marca}>
@@ -40,7 +44,7 @@ function Cabecera({ activa }: { activa?: NombrePagina }) {
         <ul aria-label={t.idioma} className={s.idiomas} data-nuevo>
           {IDIOMAS.map((i) => (
             <li key={i}>
-              <Link to={equivalente(pathname + search + hash, i)} lang={i} hrefLang={i} aria-label={i === "es" ? "Español" : "English"}
+              <Link to={equivalente(pathname + resto, i)} lang={i} hrefLang={i} aria-label={i === "es" ? "Español" : "English"}
                 aria-current={i === idioma ? "true" : undefined} className={s.enlace} preventScrollReset>{i.toUpperCase()}</Link>
             </li>
           ))}
@@ -124,20 +128,20 @@ export const Lienzo = ({ nombre, className, ...resto }: { nombre?: string } & Co
 );
 
 /** Botón que copia y lo confirma. Vuelve a decir "Copiar" cuando cambia el texto. */
-export function Copiar({ texto, className }: { texto: string; className?: string }) {
+export function Copiar({ texto, className, nombre }: { texto: string; className?: string; nombre?: string }) {
   const { t } = useIdioma();
   const [copiado, setCopiado] = useState<string | null>(null);
   return (
-    <button type="button" className={unir("px b b2", s.codigoCopiar, className)} onClick={async () => setCopiado((await copiar(texto)) ? texto : null)}>
+    <button type="button" aria-label={nombre} className={unir("px b b2", s.codigoCopiar, className)} onClick={async () => setCopiado((await copiar(texto)) ? texto : null)}>
       {copiado === texto ? t.copiado : t.copiar}
     </button>
   );
 }
 
-export function CajaCodigo({ archivo, codigo, className, nombre }: { archivo: string; codigo: string; className?: string; nombre?: string }) {
+export function CajaCodigo({ archivo, codigo, className, nombre, panel }: { archivo: string; codigo: string; className?: string; nombre?: string; panel?: boolean }) {
   const { t } = useIdioma();
   return (
-    <div className={unir("px", s.codigo)}>
+    <div className={unir("px", s.codigo, panel && s.codigoPanel)}>
       <div className={s.codigoBarra}><span>{archivo}</span><Copiar texto={codigo} /></div>
       <div tabIndex={0} role="region" aria-label={nombre ?? t.codigo} className={unir(s.codigoTexto, className)}>
         {pintar(codigo).map((l) => <div key={l.n}>{l.tokens.map((k, i) => <span key={i} style={{ color: k.c }}>{k.t}</span>)}</div>)}

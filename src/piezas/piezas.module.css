@@ -53,6 +53,8 @@ a.boton { display: flex; align-items: center; text-decoration: none; }
 .codigo { background: var(--cielo-noche); color: var(--tinta); min-width: 0; }
 .codigoBarra { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 14px 10px 24px; background: var(--panel); }
 .codigoBarra > span { color: var(--tinta-suave); font-size: 16px; }
+.codigoPanel { background: var(--panel); }
+.codigoPanel .codigoBarra { background: var(--cielo-crepusculo); }
 .codigoCopiar { min-height: 44px; padding: 0 18px; font-size: 16px !important; background: var(--control); color: var(--tinta); }
 .codigoTexto {
   box-sizing: border-box; padding: 20px 24px 26px; max-height: 780px; overflow: auto; scrollbar-color: var(--borde-campo) transparent;

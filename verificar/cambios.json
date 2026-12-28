@@ -23,5 +23,11 @@
     "Dos motores, según lo que tengan que hacer los píxeles",
     "Del repo a tu página",
     "Cuatro paquetes: instalás sólo lo que usás"
+  ],
+  "componentes": [
+    "Componentes",
+    "Componentes de React",
+    "Presets",
+    "Hooks"
   ]
 }

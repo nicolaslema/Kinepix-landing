@@ -1,0 +1,33 @@
+.intro { padding-top: 40px; padding-bottom: 32px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+.motores { display: flex; flex-wrap: wrap; gap: 8px; }
+.motores .motor { min-height: 56px; padding: 0 26px; font-size: 19px; }
+.cuerpo { padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.principal { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.vista { position: relative; height: clamp(360px, 46vw, 600px); background: var(--panel); }
+.vista canvas { touch-action: pan-y; }
+.aviso { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.acciones .accion { min-height: 48px; padding: 0 20px; }
+.barra output { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.paradas { display: flex; justify-content: space-between; gap: 12px; }
+.parada { min-height: 44px; padding: 0 2px; background: none; color: var(--tinta-suave); }
+.parada[data-activa="true"] { color: var(--cian); }
+.codigo { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+.codigoTitulo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; }
+.codigoTitulo h2 { font-size: 40px; line-height: 1; }
+.lenguajes { display: flex; gap: 6px; }
+.caja { min-height: 300px; }
+.controles { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.grupo { background: var(--panel); padding: 4px 20px 8px; }
+.grupo summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; font-size: 19px; }
+.grupo summary > span { color: var(--naranja); font-size: 26px; line-height: 1; }
+.items { display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; }
+.rango > span { gap: 12px; }
+.eleccion { display: flex; flex-direction: column; gap: 6px; }
+.eleccion > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.eleccion .opcion { padding: 0 15px; display: flex; align-items: center; gap: 8px; }
+.color { width: 12px; height: 12px; box-shadow: 0 0 0 2px var(--cielo-noche); }
+.archivo { display: flex; flex-direction: column; gap: 6px; }
+.archivo input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 0; color: var(--tinta-suave); font: 400 16px var(--texto); }
+.nota { margin: 0; color: var(--tinta-suave); font-size: 16px; }
