@@ -9,10 +9,12 @@ npm run build        # genera build/client, listo para un hosting estático
 npm run preview      # sirve build/client en http://localhost:4173
 ```
 
-## Antes de publicar
+## Publicación
 
-- Definí `VITE_SITE_URL` (por ejemplo `https://midominio.com`) al compilar. Sin eso no salen `canonical`, `hreflang` ni la imagen para compartir.
-- El hosting tiene que devolver `__spa-fallback.html` en las direcciones que no existen.
+En Vercel es un solo proyecto estático y `vercel.json` ya tiene la configuración. No hacen falta servicios: `Docs/website` es material de referencia, no otra app.
+
+- La dirección para `canonical`, `hreflang` y la imagen para compartir es el dominio de producción del proyecto. Para usar otra, definí `VITE_SITE_URL` (por ejemplo `https://midominio.com`). Después de cambiar el dominio hay que volver a desplegar.
+- En otro hosting, definí `VITE_SITE_URL` al compilar y serví `404.html` en las direcciones que no existen.
 
 ## Controles
 
