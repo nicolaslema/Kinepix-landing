@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Navigate, useParams, type MetaDescriptor } from "react-router";
+import { Link, Navigate, useParams, type MetaDescriptor } from "react-router";
 import { metadatos } from "../../idiomas/metadatos";
 import { buscarCapitulo, LISTA_CAPITULOS, ruta, type Capitulo } from "../../idiomas/rutas";
 import { useIdioma } from "../../idiomas/useIdioma";
 import { wiki } from "../../idiomas/wiki";
 import { Enlace, Marco, unir } from "../../piezas";
 import { Rico } from "../../piezas/Rico";
-import { Link } from "react-router";
 import { Codigo } from "./Codigo";
 import { Demo } from "./Demo";
 import { INICIAL, type Estado } from "./estado";

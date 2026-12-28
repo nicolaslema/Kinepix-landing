@@ -38,12 +38,13 @@ export function medir() {
 /** Parte la lista en secciones, con la altura contada desde el comienzo de cada una. */
 export function secciones(lista) {
   const partes = [];
-  let enSeccion = false;
+  let enSeccion = false, conControles = false;
   for (const fila of lista) {
     const [etiqueta, texto] = fila;
     if (["header", "section", "footer"].includes(etiqueta)) enSeccion = etiqueta !== "header";
-    if (["header", "section", "footer"].includes(etiqueta) || (!enSeccion && ["h1", "h2"].includes(etiqueta)) || !partes.length) {
+    if (["header", "section", "footer"].includes(etiqueta) || (!enSeccion && ["h1", "h2"].includes(etiqueta)) || (etiqueta === "details" && !conControles) || !partes.length) {
       partes.push({ nombre: "", y: fila[3], filas: [] });
+      if (etiqueta === "details") conControles = true; // los controles del playground, aparte del código
     }
     const parte = partes[partes.length - 1];
     if (!parte.nombre && (["h1", "h2", "header", "footer"].includes(etiqueta))) parte.nombre = texto || etiqueta;

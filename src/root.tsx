@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import "./estilos/fuentes.css";
 import "./estilos/tokens.css";
@@ -26,6 +26,9 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  const idioma = idiomaDe(useLocation().pathname);
+  // La página de respaldo se genera en inglés, y al completarla React no corrige el atributo
+  useEffect(() => { document.documentElement.lang = idioma; }, [idioma]);
   return <Outlet />;
 }
 

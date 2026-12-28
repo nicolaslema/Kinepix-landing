@@ -9,7 +9,9 @@
     "build": "node scripts/pesos.mjs && npm run typecheck && react-router build",
     "preview": "node scripts/servir.mjs",
     "test": "vitest run",
-    "verificar": "node verificar/verificar.mjs"
+    "verificar": "node verificar/verificar.mjs",
+    "html": "node verificar/html.mjs",
+    "comportamiento": "node verificar/comportamiento.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
