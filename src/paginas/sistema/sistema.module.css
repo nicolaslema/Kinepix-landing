@@ -1,0 +1,40 @@
+.intro { padding-top: 40px; padding-bottom: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px 64px; align-items: end; }
+.intro p { margin: 0; font-size: 21px; max-width: 34em; }
+.tono { padding: 20px var(--margen); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; }
+.tono strong { flex: 0 0 150px; font-size: 24px; font-weight: 600; }
+.tono code { flex: 0 0 110px; font-family: var(--codigo); font-size: 16px; }
+.tono code + span { flex: 1 1 200px; }
+.seccion { padding-top: 72px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 32px; }
+.doble { padding-top: 72px; padding-bottom: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px 64px; }
+.columna { display: flex; flex-direction: column; gap: 24px; }
+.columna p { margin: 0; max-width: 32em; }
+.parrafo { margin: 0; max-width: 40em; }
+.muestras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 32px 28px; }
+.muestra { display: flex; flex-direction: column; gap: 6px; }
+.muestra strong { font-weight: 600; font-size: 20px; }
+.mancha { height: 96px; }
+.fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px 40px; align-items: center; padding: 22px 0; border-top: 2px solid var(--linea-clara); }
+.fila > :first-child { min-width: 0; }
+.dato { font-family: var(--codigo); font-size: 15px; color: var(--crema); }
+.letra0 { composes: titulo from global; font-size: clamp(52px, 6.4vw, 92px); line-height: 0.96; }
+.letra1 { composes: titulo from global; font-size: clamp(34px, 4vw, 56px); line-height: 1; }
+.letra2 { font-size: 26px; font-weight: 600; line-height: 1.2; }
+.letra3 { font-size: 18px; max-width: 30em; }
+.letra4 { font-family: var(--codigo); font-size: 15px; }
+.medidas { display: flex; flex-direction: column; gap: 10px; }
+.medidas div { display: flex; align-items: center; gap: 18px; }
+.medidas span:first-child { flex: 0 0 60px; font-family: var(--codigo); font-size: 15px; }
+.medidas span:last-child { display: block; height: 20px; background: var(--cian); }
+.esquina { height: 170px; background: var(--cielo-noche); display: grid; place-items: center; }
+.controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px 56px; }
+.control { display: flex; flex-direction: column; gap: 14px; }
+.control h3 { margin: 0; font-size: 24px; font-weight: 600; }
+.control p { margin: 0; }
+.muestrario { min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.entero { flex: 1 1 100%; }
+.opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.lienzo { flex: 1 1 100%; height: 170px; background: var(--panel); }
+.marcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.marcas > div { padding: 36px 20px; display: grid; place-items: center; }
+.marcas svg { max-width: 100%; }
+.tokens { padding-top: 72px; padding-bottom: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 64px; align-items: start; }

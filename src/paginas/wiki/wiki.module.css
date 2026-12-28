@@ -1,0 +1,45 @@
+.main { padding-top: 36px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 36px 64px; align-items: flex-start; }
+.indice { flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.grupo { display: flex; flex-direction: column; }
+.grupoTitulo { font-weight: 600; font-size: 19px; padding: 0 14px 6px; }
+/* Son enlaces con la forma de los botones del diseño: el texto va centrado en el alto */
+.capitulo { box-sizing: border-box; display: flex; align-items: center; min-height: 44px; padding: 8px 14px; font-weight: 400 !important; color: var(--tinta); text-decoration: none; }
+.capitulo:hover { color: var(--tinta); box-shadow: inset 0 0 0 2px var(--cian); }
+.capitulo[aria-current] { background: var(--cian); color: var(--cielo-noche); }
+.cuerpo { flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+.articulo { display: flex; flex-direction: column; gap: 30px; }
+.encabezado { display: flex; flex-direction: column; gap: 18px; }
+.encabezado h1 { font-size: clamp(38px, 4.8vw, 68px); line-height: 1; text-wrap: balance; }
+.encabezado p { margin: 0; font-size: 21px; max-width: 38em; text-wrap: pretty; }
+.demo { display: flex; flex-direction: column; gap: 14px; }
+.lienzo { background: var(--panel); }
+.lienzo canvas { touch-action: pan-y; }
+.controles { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; background: var(--panel); padding: 16px 20px; }
+.rango { flex: 1 1 220px; }
+.rango > span { gap: 12px; }
+.eleccion { display: flex; flex-direction: column; gap: 6px; }
+.eleccion > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.consejo { margin: 0; font-size: 24px; line-height: 1.35; }
+.explicacion { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px 48px; }
+.explicacion > div { display: flex; flex-direction: column; gap: 14px; }
+.explicacion p { margin: 0; text-wrap: pretty; }
+.subtitulo { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.fila { display: grid; grid-template-columns: minmax(9em, 16em) minmax(0, 1fr); gap: 4px 24px; padding: 11px 0; border-top: 2px solid var(--linea); }
+.fila > :first-child { font-family: var(--codigo); font-size: 15px; color: var(--crema); overflow-wrap: anywhere; line-height: 1.8; }
+.fuente { margin: 0; }
+.fuente a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--codigo); font-size: 15px; overflow-wrap: anywhere; }
+.pasos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 4px solid var(--linea); padding-top: 24px; }
+.pasos .paso { padding: 0 22px; }
+.casillas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 45%), 1fr)); gap: 10px; margin: 0; }
+.fase { min-height: 96px; padding: 12px; font-size: 18px !important; }
+.faseTexto { margin: 0; font-size: 22px; line-height: 1.4; min-height: 4.2em; }
+.dato { background: var(--panel); padding: 12px 16px; }
+.dato dt { font-family: var(--codigo); font-size: 14px; color: var(--crema); }
+.dato dd { margin: 2px 0 0; font-size: 24px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+.dato dd span { height: 18px; }
+.niveles { background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.nivel { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 16px; align-items: center; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.nivel > :last-child { display: block; height: 34px; background: var(--control); }
+.nivel[data-activo="true"] { color: var(--cian); }
+.nivel[data-activo="true"] > :last-child { background: var(--cian); }
+.niveles p { margin: 10px 0 0; font-size: 21px; line-height: 1.4; min-height: 2.8em; }

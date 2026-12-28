@@ -1,0 +1,38 @@
+:root {
+  /* Cielo: fondos de sección, en el orden en que se baja */
+  --cielo-noche: #15183f;
+  --cielo-crepusculo: #23296b;
+  --cielo-azul: #28408c;
+  --cielo-petroleo: #205488;
+  --cielo-turquesa: #4cc7ac;
+  --cielo-sol: #ffe39a;
+
+  /* Superficies y texto */
+  --panel: #1b1e52;
+  --control: #262b66;
+  --linea: #3d4594;
+  --linea-clara: #5560bd;
+  --borde-campo: #7d86d8;
+  --tinta: #fff6e6;
+  --tinta-suave: #b9bfe6;
+  --tinta-media: #dfe3fb;
+
+  /* Acentos */
+  --cian: #5fe0e0;
+  --naranja: #ff9452;
+  --crema: #ffe0a3;
+
+  /* Sólo en demos y código */
+  --cian-hondo: #2f97b5;
+  --naranja-hondo: #d9623f;
+  --verde-texto: #a5e39a;
+
+  --titulo: "Pixelify Sans", Outfit, sans-serif;
+  --texto: Outfit, system-ui, sans-serif;
+  --codigo: "JetBrains Mono", monospace;
+
+  --esquina: 6px;
+  --franja: 16px;
+  --ancho: 1440px;
+  --margen: clamp(18px, 4vw, 56px);
+}

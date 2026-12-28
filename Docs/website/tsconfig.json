@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@kinepix/core": ["../packages/core/src/index.ts"],
+      "@kinepix/effects": ["../packages/effects/src/index.ts"],
+      "@kinepix/gpu/react": ["../packages/gpu/src/react/index.ts"],
+      "@kinepix/gpu": ["../packages/gpu/src/index.ts"],
+      "@kinepix/react": ["../packages/react/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}
