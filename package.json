@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "react-router dev",
     "typecheck": "react-router typegen && tsc --noEmit",
-    "build": "npm run typecheck && react-router build",
+    "build": "node scripts/pesos.mjs && npm run typecheck && react-router build",
     "preview": "node scripts/servir.mjs",
     "test": "vitest run",
     "verificar": "node verificar/verificar.mjs"

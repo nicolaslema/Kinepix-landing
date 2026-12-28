@@ -1,0 +1,44 @@
+.portada { position: relative; height: clamp(320px, 32vw, 480px); background: var(--cielo-noche); }
+.portada canvas { position: absolute; inset: 0; }
+.aviso { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+.barra { padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.barra .reproducir { min-width: 120px; min-height: 48px; padding: 0 20px; }
+.pista { flex: 1 1 320px; min-width: 0; }
+.paradas { display: flex; justify-content: space-between; margin-top: -4px; }
+.parada { min-height: 44px; padding: 0 2px; background: none; color: var(--tinta-suave); }
+.parada[data-activa="true"] { color: var(--cian); }
+.intro { padding-top: 32px; padding-bottom: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px 64px; align-items: end; }
+.intro h1 { font-size: clamp(52px, 8vw, 112px); line-height: 0.94; text-wrap: balance; }
+.intro > div { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.intro p { margin: 0; font-size: 21px; max-width: 34em; text-wrap: pretty; }
+.botones { display: flex; flex-wrap: wrap; gap: 14px; }
+.seccion { padding-top: 80px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 44px; }
+.h2 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1; }
+.motores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px 40px; }
+.motor { display: flex; flex-direction: column; gap: 22px; }
+.motor h3 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; }
+.motor p { margin: 0; max-width: 34em; }
+.motor code { font-family: var(--codigo); font-size: 0.9em; color: var(--cian); }
+.motor dl { margin: 0; display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 10px 16px; }
+.motor dt { color: var(--tinta-suave); }
+.motor dd { margin: 0; }
+.vista { height: 340px; background: var(--cielo-noche); }
+.viaje { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+.viaje p { margin: 0; max-width: 30em; }
+.pasos { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 44px 40px; }
+.pasos li { display: flex; flex-direction: column; gap: 14px; }
+.pasos li > div { height: 270px; background: var(--cielo-noche); }
+.pasos h3 { margin: 0; font-size: 26px; font-weight: 600; }
+.pasos p { margin: 0; max-width: 34em; }
+.codigo { padding-top: 80px; padding-bottom: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 64px; align-items: start; }
+.codigoTexto { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.codigoTexto p { margin: 0; max-width: 32em; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pestanas .pestana { min-height: 48px; padding: 0 20px; }
+.pestanas .pestana[aria-pressed="false"] { background: var(--cielo-noche); }
+.caja.caja { padding: 22px 24px 28px; min-height: 420px; }
+.paquete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 20px 0; border-top: 4px solid var(--cielo-noche); }
+.paquete:last-child { border-bottom: 4px solid var(--cielo-noche); }
+.paquete strong { flex: 0 0 230px; font-size: 24px; font-weight: 600; }
+.paquete span { flex: 1 1 340px; }
+.paquete span:last-child { flex: 0 0 90px; font-weight: 600; }

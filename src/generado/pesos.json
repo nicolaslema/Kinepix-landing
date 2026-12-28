@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "pesos": {
+    "kinepix": 7.8,
+    "@kinepix/core": 5.7,
+    "@kinepix/effects": 45.1,
+    "@kinepix/react": 1.5,
+    "@kinepix/gpu": 17.3
+  }
+}
