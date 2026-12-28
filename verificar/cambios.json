@@ -27,10 +27,14 @@
   "componentes": [
     "Componentes",
     "Componentes de React",
-    "Presets",
     "Hooks"
   ],
   "playground-grilla": [
     "El código de lo que ves"
-  ]
+  ],
+  "quitadas": {
+    "componentes": [
+      "Presets"
+    ]
+  }
 }

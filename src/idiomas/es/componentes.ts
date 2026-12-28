@@ -4,7 +4,7 @@ export const componentes = {
   titulo: "Componentes",
   bajada: "Cada demo de esta página corre con la librería. Se mueven solas para que veas el efecto; cuando pasás el puntero, el control es tuyo.",
   enEstaPagina: "En esta página",
-  enlaces: { react: "Piezas", presets: "Presets", efectos: "Efectos", formas: "Formas 3D", hooks: "Hooks y funciones" },
+  enlaces: { react: "Piezas", efectos: "Efectos", formas: "Formas 3D", hooks: "Hooks y funciones" },
   piezas: {
     titulo: "Piezas principales",
     lista: [
@@ -38,17 +38,6 @@ export const componentes = {
     contenido: "Contenido en HTML",
     lanzar: "Lanzar onda",
     encima: "Título encima"
-  },
-  presets: {
-    titulo: "Presets",
-    texto: "Acá se ven todos sobre la misma textura. card-soft y card-ripple ya traen una propia; minimal y hero-image están pensados para acompañar un texto, una imagen o una textura.",
-    demo: (n: string) => `Demo del preset ${n}`,
-    lista: {
-      "minimal": ["Fondo neutro, sin una reacción marcada.", "Fondos y superficies tranquilas"],
-      "card-soft": ["El puntero aparta las celdas y todas respiran un poco.", "Paneles y tarjetas"],
-      "card-ripple": ["Ondas en cada clic, con una reacción media al puntero.", "Tarjetas que llevan a una acción"],
-      "hero-image": ["La más expresiva, pensada para una máscara de texto o imagen.", "Portadas"]
-    }
   },
   efectos: {
     titulo: "Once efectos para la grilla",

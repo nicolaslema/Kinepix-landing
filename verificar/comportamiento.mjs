@@ -57,10 +57,10 @@ const PRUEBAS = {
     const y = await p.locator("#efectos").evaluate((e) => e.getBoundingClientRect().top);
     cierto(y >= -5 && y < 300, `#efectos quedó a ${y} px`);
   },
-  async "las 21 demos de componentes"(p) {
+  async "las 17 demos de componentes"(p) {
     await p.goto(`${url}/es/componentes`);
     const lienzos = await p.locator("canvas").all();
-    igual(lienzos.length, 21, "cantidad de demos");
+    igual(lienzos.length, 17, "cantidad de demos");
     const vacias = [];
     for (const [i, l] of lienzos.entries()) {
       await l.scrollIntoViewIfNeeded();

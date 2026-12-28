@@ -111,7 +111,7 @@ Regla: se conservan la estructura visual y el tono; cambia lo que ya no es ciert
 
 ### Componentes
 
-Siguen siendo 21 demos. Las cinco fichas pasan a ser: [P]
+Son 17 demos. Las cinco fichas pasan a ser: [P]
 
 | Antes | Ahora | Demo |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Siguen siendo 21 demos. Las cinco fichas pasan a ser: [P]
 | `PixelField` | `PixelField` | Igual |
 
 - El título "Componentes de React" pasa a "Componentes", porque dos fichas no son de React.
-- **Presets:** los mismos cuatro, con descripciones revisadas. Se corrige el texto sobre presets que "no muestran nada": `card-soft` y `card-ripple` ahora traen textura.
+- **Presets:** la sección se quitó por pedido de Nicolás. [N]
 - **Efectos:** los mismos once. Se revisan los valores por defecto (el de `dissolve.speed` es 0,85) y "Copiar" entrega la opción como prop, por ejemplo `waveWobble`, en vez del bloque `effects`.
 - **Formas:** igual.
 - **Hooks:** quedan `usePixelGrid`, `usePixelField` y `useScrollProgress`. Se suman `getScrollProgress` y `defineEffect`, y la sección pasa a llamarse "Hooks y funciones".

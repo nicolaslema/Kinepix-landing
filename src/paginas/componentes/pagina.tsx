@@ -90,20 +90,6 @@ function Piezas({ t }: { t: Textos["piezas"] }) {
   ));
 }
 
-type NombrePreset = keyof Textos["presets"]["lista"];
-function Preset({ nombre, t }: { nombre: NombrePreset; t: Textos["presets"] }) {
-  const lienzo = useDemo((el, kx) => kx.mountPublic(el, {
-    preset: nombre, colors: COLORES, gap: 9, background: "#15183f", noise: { pattern: "perlin", strength: 0.5 }
-  }));
-  const [texto, uso] = t.lista[nombre];
-  return (
-    <article className={s.item}>
-      <div className={unir("px", s.preset)}><Lienzo ref={lienzo} nombre={t.demo(nombre)} /></div>
-      <h3 className={s.codigoTitulo}>{nombre}</h3><p>{texto}</p><p className={s.uso}>{uso}</p>
-    </article>
-  );
-}
-
 function FichaEfecto({ id, t }: { id: Efecto; t: Textos["efectos"] }) {
   const lienzo = useDemo((el, kx) => kx.mountFx(el, id, "#15183f"));
   const [nombre, texto] = t.lista[id];
@@ -168,15 +154,7 @@ export default function Componentes() {
           <h2 id="react" className={h2}>{t.piezas.titulo}</h2>
           <Piezas t={t.piezas} />
         </section>
-        <Franja a="#15183f" b="#23296b" />
-        <section style={{ background: "#23296b" }}>
-          <div className={unir("contenedor", s.seccion)}>
-            <h2 id="presets" className={h2}>{t.presets.titulo}</h2>
-            <p className={s.parrafo}>{t.presets.texto}</p>
-            <div className={s.presets}>{(Object.keys(t.presets.lista) as NombrePreset[]).map((n) => <Preset key={n} nombre={n} t={t.presets} />)}</div>
-          </div>
-        </section>
-        <Franja a="#23296b" b="#28408c" />
+        <Franja a="#15183f" b="#28408c" />
         <section style={{ background: "#28408c" }}>
           <div className={unir("contenedor", s.seccion)}>
             <h2 id="efectos" className={h2}>{t.efectos.titulo}</h2>

@@ -22,7 +22,7 @@ const igualar = (e) => (e === "a" ? "button" : e);
 
 function comparar(id, real, ref) {
   const problemas = [], permitidas = cambios[id] ?? [];
-  const mias = secciones(real.lista), suyas = secciones(ref.lista);
+  const mias = secciones(real.lista), suyas = secciones(ref.lista).filter((x) => !(cambios.quitadas[id] ?? []).includes(x.nombre));
   if (mias.length !== suyas.length) problemas.push(`hay ${mias.length} secciones, se esperaban ${suyas.length}: ${mias.map((p) => p.nombre).join(" | ")}`);
   let cambiadas = 0;
   suyas.forEach((suya, k) => {

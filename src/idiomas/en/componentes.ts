@@ -4,7 +4,7 @@ export const componentes: typeof es = {
   titulo: "Components",
   bajada: "Every demo on this page runs on the library. They move on their own so you can see the effect; when your pointer goes over one, you are in control.",
   enEstaPagina: "On this page",
-  enlaces: { react: "Pieces", presets: "Presets", efectos: "Effects", formas: "3D shapes", hooks: "Hooks and functions" },
+  enlaces: { react: "Pieces", efectos: "Effects", formas: "3D shapes", hooks: "Hooks and functions" },
   piezas: {
     titulo: "Main pieces",
     lista: [
@@ -38,17 +38,6 @@ export const componentes: typeof es = {
     contenido: "HTML content",
     lanzar: "Send a ripple",
     encima: "Title on top"
-  },
-  presets: {
-    titulo: "Presets",
-    texto: "Here they all sit on the same texture. card-soft and card-ripple already bring their own; minimal and hero-image are meant to go with a text, an image or a texture.",
-    demo: (n) => `Demo of the ${n} preset`,
-    lista: {
-      "minimal": ["Neutral background, without a strong reaction.", "Quiet backgrounds and surfaces"],
-      "card-soft": ["The pointer moves cells aside, and all of them breathe a little.", "Panels and cards"],
-      "card-ripple": ["Ripples on each click, with a medium reaction to the pointer.", "Cards that lead to an action"],
-      "hero-image": ["The most expressive one, made for a text or image mask.", "Heroes"]
-    }
   },
   efectos: {
     titulo: "Eleven effects for the grid",
